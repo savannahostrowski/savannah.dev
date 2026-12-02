@@ -203,6 +203,14 @@ app = FastAPI(docs_url=None, redoc_url=None)
 FastAPIInstrumentor.instrument_app(app)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
+playground_dir = BASE_DIR / "pyrepl-playground"
+if playground_dir.is_dir():
+    app.mount(
+        "/pyrepl-playground",
+        StaticFiles(directory=playground_dir, html=True),
+        name="pyrepl-playground",
+    )
+
 TALKS_DIR = BASE_DIR / "talks"
 
 

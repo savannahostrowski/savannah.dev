@@ -40,6 +40,23 @@ jobs:
       - name: Install the latest version of uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
+      - name: Check out pyrepl-web
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: savannahostrowski/pyrepl-web
+          ref: main
+          path: _pyrepl-web
+          persist-credentials: false
+
+      - name: Build the Python playground and docs
+        working-directory: _pyrepl-web
+        run: |
+          bun install --frozen-lockfile
+          bun run site:build
+
+      - name: Include the playground in the site
+        run: mv _pyrepl-web/out/site pyrepl-playground
+
       - name: Deploy to FastAPI Cloud
         run: uv run fastapi deploy
         env:

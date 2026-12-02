@@ -18,11 +18,20 @@ docker compose -f docker-compose.dev.yml up --build
 
 Push to `main` — GitHub Actions runs `fastapi deploy` against FastAPI Cloud. See `.github/workflows/fastapicloud-deploy.yml`.
 
-Manual deploy:
+The workflow builds the playground from `savannahostrowski/pyrepl-web` on `main`
+and serves it at `/pyrepl-playground/`. After merging a change to `pyrepl-web`,
+run this workflow again to publish it. Each push to this site's `main` also
+picks up the latest playground.
 
+```sh
+gh workflow run fastapicloud-deploy.yml --repo savannahostrowski/savannah.dev --ref main
 ```
-uv run fastapi deploy
-```
+
+To preview the mount locally, build `pyrepl-web` with `bun run site:build`,
+copy its `out/site/` directory to `pyrepl-playground/` at the root of this
+checkout, and start the app. The blog can run without the playground build.
+For a manual CLI deploy, prepare the same static assets locally before running
+`uv run fastapi deploy`.
 
 ## Adding content
 

@@ -7,4 +7,5 @@ __pycache__
 .github
 Dockerfile.dev
 docker-compose.dev.yml
+/_pyrepl-web/
 README.md
