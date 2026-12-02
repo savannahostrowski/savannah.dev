@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: savannah-dev-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: "Deploy"

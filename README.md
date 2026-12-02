@@ -19,9 +19,8 @@ docker compose -f docker-compose.dev.yml up --build
 Push to `main` — GitHub Actions runs `fastapi deploy` against FastAPI Cloud. See `.github/workflows/fastapicloud-deploy.yml`.
 
 The workflow builds the playground from `savannahostrowski/pyrepl-web` on `main`
-and serves it at `/pyrepl-playground/`. After merging a change to `pyrepl-web`,
-run this workflow again to publish it. Each push to this site's `main` also
-picks up the latest playground.
+and serves it at `/pyrepl-playground/`. Pushes to either repository's `main`
+trigger a site deployment. To start one manually, run:
 
 ```sh
 gh workflow run fastapicloud-deploy.yml --repo savannahostrowski/savannah.dev --ref main
