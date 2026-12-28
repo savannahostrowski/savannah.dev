@@ -14,4 +14,4 @@ I currently work at [FastAPI Labs](https://fastapicloud.com/), where I'm helping
 
 I'm Canadian but have been living in the US for over 10 years. I currently live in the Seattle area with my husband and three cats. In my spare time, you're most likely to find me training for a half marathon, watching films, cooking, playing video games, or trying to restore my 1976 home to her former glory.
 
-I also write [Fern & Brine](https://fernandbrine.com/), a food blog about what I'm cooking at home.
+I share what I’m cooking at home on my food blog, [Fern & Brine](https://fernandbrine.com/).
